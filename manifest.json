@@ -1,1 +1,21 @@
-{"name":"NetPulse Wi-Fi Analyzer","short_name":"NetPulse","start_url":"./index.html","display":"standalone","background_color":"#0B0F19","theme_color":"#0B0F19","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "id": "/wifi_speedtest/",
+  "name": "NetPulse Wi-Fi Analyzer",
+  "short_name": "NetPulse",
+  "description": "Wi-Fi speed test and network analyzer: download, upload, ping, jitter, bufferbloat, gaming quality score and history.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0F19",
+  "theme_color": "#0B0F19",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
