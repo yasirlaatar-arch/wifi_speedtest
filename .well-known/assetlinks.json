@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.yasirlaatar_arch.twa",
+        "sha256_cert_fingerprints": ["61:08:7C:20:CA:3C:5B:C4:52:1C:2C:69:E1:BF:11:7A:DD:3B:07:07:DA:C7:35:CC:D8:0E:DE:4B:8E:8C:EA:EE"]
+      }
+    }]
