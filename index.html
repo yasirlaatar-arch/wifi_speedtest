@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NetPulse – Wi-Fi Speed Test & Network Analyzer</title>
+<meta name="theme-color" content="#0B0F19">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <b class="logo">NetPulse</b>
+  <nav id="nav">
+    <button data-tab="test" class="on">Speed</button><button data-tab="info">Network</button>
+    <button data-tab="tools">Tools</button><button data-tab="hist">History</button>
+  </nav>
+  <button id="theme" aria-label="Toggle light or dark theme">◐</button>
+</header>
+<main>
+<!-- SPEED TEST -->
+<section id="test" class="tab on">
+  <div class="gauge card">
+    <svg viewBox="0 0 200 150" id="g">
+      <path d="M30 130A80 80 0 1 1 170 130" class="track" pathLength="100"/>
+      <path d="M30 130A80 80 0 1 1 170 130" class="arc" id="arc" pathLength="100"/>
+      <g id="needle"><line x1="100" y1="100" x2="100" y2="38"/><circle cx="100" cy="100" r="5"/></g>
+    </svg>
+    <div class="read"><b id="val">0</b><span id="unit">Mbps</span><small id="phase">Ready</small></div>
+    <div class="peak">Peak <b id="peak">0</b></div>
+  </div>
+  <canvas id="spark" height="70"></canvas>
+  <button id="go" class="go">GO</button>
+  <div class="units" id="units"><button class="on" data-u="Mbps">Mbps</button><button data-u="MB/s">MB/s</button><button data-u="Kbps">Kbps</button></div>
+  <div class="grid4">
+    <div class="card"><small>Download</small><b id="rDl">–</b></div><div class="card"><small>Upload</small><b id="rUl">–</b></div>
+    <div class="card"><small>Ping ms</small><b id="rPing">–</b></div><div class="card"><small>Jitter ms</small><b id="rJit">–</b></div>
+  </div>
+</section>
+<!-- NETWORK INFO -->
+<section id="info" class="tab">
+  <div class="card"><h2>Connection</h2><dl id="infoList"></dl><button id="refresh" class="btn">Refresh</button></div>
+  <div class="card"><h2>Security & privacy</h2><dl id="secList"></dl></div>
+</section>
+<!-- TOOLS -->
+<section id="tools" class="tab">
+  <div class="card"><h2>Ping monitor</h2>
+    <select id="target"><option value="https://www.google.com/generate_204">Google</option><option value="https://cp.cloudflare.com/generate_204">Cloudflare</option><option value="https://dns.google/resolve?name=a.com">Gaming (Google DNS)</option><option value="custom">Custom URL</option></select>
+    <input id="custom" placeholder="https://example.com" hidden>
+    <button id="pingBtn" class="btn">Start</button>
+    <dl id="pingStats"><dt>Min / Avg / Max</dt><dd id="pMma">–</dd><dt>Packet loss</dt><dd id="pLoss">–</dd><dt>Last</dt><dd id="pLast">–</dd></dl>
+  </div>
+  <div class="card"><h2>Quality score</h2><dl id="scores"><dd>Run a speed test first.</dd></dl></div>
+  <div class="card"><h2>Wi-Fi QR code</h2>
+    <input id="ssid" placeholder="Network name (SSID)" autocomplete="off">
+    <input id="pass" placeholder="Password" type="password" autocomplete="off">
+    <select id="enc"><option>WPA</option><option>WEP</option><option value="nopass">None</option></select>
+    <button id="qrBtn" class="btn">Generate QR</button><div id="qr"></div>
+  </div>
+</section>
+<!-- HISTORY -->
+<section id="hist" class="tab">
+  <div class="card"><h2>History</h2>
+    <div class="row"><button id="expJ" class="btn">JSON</button><button id="expC" class="btn">CSV</button><button id="clr" class="btn warn">Clear</button></div>
+    <p id="cmp"></p><div id="histList"></div></div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
